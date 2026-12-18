@@ -1,6 +1,6 @@
 ## Explore Physics Categories
 
-| # | Category | Description |
+| No. | Category | Description |
 | :- | :--- | :--- |
 | **01** | **[Theoretical Physics](./Theoretical%20Physics/)** | Mathematical models, mechanics, electromagnetism, relativity, and quantum theory |
 | **02** | **[Experimental Physics](./Experimental%20Physics/)** | Laboratory techniques, instrumentation, measurement, and physical testing |
