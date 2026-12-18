@@ -2,7 +2,7 @@
 
 ## Theoretical Physics
 
-| # | Subfield | Focus Area |
+| No. | Subfield | Focus Area |
 | :- | :--- | :--- |
 | **01** | **[General Physics](./General%20Physics/)** | Foundational principles, units, and introductory concepts |
 | **02** | **[Mathematical Physics](./Mathematical%20Physics/)** | Differential equations, tensors, vector calculus, and linear algebra |
