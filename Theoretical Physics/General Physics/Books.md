@@ -2,7 +2,7 @@
 
 ## General Physics — Recommended Books
 
-| # | Book Title | Author(s) | Link / PDF |
+| No. | Book Title | Author(s) | Link / PDF |
 | :- | :--- | :--- | :--- |
 | **01** | **Physics: Principles with Applications** | Douglas C. Giancoli | — |
 | **02** | **Physics (HRK)** | David Halliday, Robert Resnick & Kenneth S. Krane | — |
