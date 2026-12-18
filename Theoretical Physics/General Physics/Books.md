@@ -1,3 +1,5 @@
+[← Back to General Physics](./) | [Theoretical Physics](../) | [Home](../../)
+
 1. Physics : Principles with Application by Douglas C. Giancoli
 2.  Physics by David Halliday, Robert Resnick, and Kenneth S. Krane (HRK)
 3. Principles of Physics by David Halliday, Robert Resnick, and Jearl Walker
