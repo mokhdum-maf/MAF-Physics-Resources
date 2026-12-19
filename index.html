@@ -507,7 +507,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" data-cat-status="all" class="filter-chip active rounded-xl border border-rule bg-surface px-3.5 py-2.5 text-xs font-medium text-silver-muted transition-colors cursor-pointer whitespace-nowrap">All (9)</button>
-            <button type="button" data-cat-status="populated" class="filter-chip rounded-xl border border-rule bg-surface px-3.5 py-2.5 text-xs font-medium text-silver-muted transition-colors cursor-pointer whitespace-nowrap">With Content (1)</button>
+            <button type="button" data-cat-status="populated" class="filter-chip rounded-xl border border-rule bg-surface px-3.5 py-2.5 text-xs font-medium text-silver-muted transition-colors cursor-pointer whitespace-nowrap">With Content (2)</button>
           </div>
         </div>
 
@@ -595,7 +595,59 @@
         </div>
       </div>
     </section>
+    <!-- =========================================================
+         EXPERIMENTAL PHYSICS — 3 SUBFIELDS
+    ========================================================== -->
+    <section id="experimental" class="py-16 sm:py-24 bg-void border-b border-rule">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
+        <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-cyan mb-2">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i>
+              <span>Category 02</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-silver">
+              Experimental Physics Subfields
+            </h2>
+            <p class="text-sm sm:text-base text-silver-muted mt-2">
+              Core subfields listed under Experimental Physics.
+            </p>
+          </div>
+
+          <a
+            href="https://github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="self-start md:self-auto inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface hover:border-cyan/60 hover:text-cyan px-3.5 py-2 text-xs font-medium text-silver-muted transition-colors whitespace-nowrap"
+          >
+            <span>Open Source Page</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="reveal-item rounded-2xl border border-rule bg-surface/90 overflow-hidden shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-rule bg-obsidian/90">
+                  <th class="py-3.5 pl-6 pr-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-silver-subtle w-16">No.</th>
+                  <th class="py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-silver-subtle w-64">Subfield</th>
+                  <th class="py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-silver-subtle">Focus Area</th>
+                  <th class="py-3.5 px-4 text-xs font-semibold uppercase tracking-wider text-silver-subtle w-36">Status</th>
+                  <th class="py-3.5 pl-4 pr-6 text-xs font-semibold uppercase tracking-wider text-silver-subtle text-right w-36">Action</th>
+                </tr>
+              </thead>
+              <tbody id="exp-table-body" class="divide-y divide-rule"></tbody>
+            </table>
+          </div>
+          <div id="exp-mobile-list" class="md:hidden divide-y divide-rule"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    
     <!-- =========================================================
          SECTION 3: GENERAL PHYSICS — RECOMMENDED BOOKS
     ========================================================== -->
