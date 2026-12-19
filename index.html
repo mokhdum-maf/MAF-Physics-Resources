@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Archive</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-6">
+        <a href="#" class="font-bold tracking-tight text-white">Physics Archive</a>
+        <nav class="hidden md:flex gap-5 text-sm text-zinc-400">
+          <a href="#tracks" class="hover:text-white">Tracks</a>
+          <a href="#topics" class="hover:text-white">Topics</a>
+          <a href="#library" class="hover:text-white">Library</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="openSearch" class="flex items-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-sm text-zinc-400 hover:border-zinc-700">
+          <span>Quick search...</span>
+          <kbd class="mono rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-300">⌘K</kbd>
+        </button>
+        <a href="https://github.com" target="_blank" class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-sm font-medium hover:bg-zinc-800">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-12 space-y-16">
+
+    <!-- Hero Section -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1 text-xs text-zinc-400">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span>Open Science Directory • mokhdum-maf</span>
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Open Physics Directory</h1>
+      <p class="max-w-2xl text-zinc-400">Curated study tracks, specialized topics, and downloadable reference materials organized for self-learners.</p>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 pt-2">
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+          <div class="text-xs text-zinc-400">Core Tracks</div>
+          <div class="mt-1 text-2xl font-bold">9 Fields</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+          <div class="text-xs text-zinc-400">Specialized Topics</div>
+          <div class="mt-1 text-2xl font-bold">12 Modules</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+          <div class="text-xs text-zinc-400">Reading Shelf</div>
+          <div class="mt-1 text-2xl font-bold">7 Texts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Tracks -->
+    <section id="tracks" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Study Tracks</h2>
+          <p class="text-sm text-zinc-400">Select a branch to explore notes and problem sets.</p>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button onclick="filterTracks('all')" class="track-btn rounded-lg bg-zinc-800 px-3 py-1.5 font-medium text-white">All</button>
+          <button onclick="filterTracks('active')" class="track-btn rounded-lg border border-zinc-800 px-3 py-1.5 text-zinc-400 hover:text-white">Active</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-zinc-800">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-zinc-800 bg-zinc-900/60 text-xs uppercase text-zinc-400">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Track</th>
+              <th class="px-4 py-3">Summary</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tracksBody" class="divide-y divide-zinc-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Topics -->
+    <section id="topics" class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-bold">Specialized Modules</h2>
+        <p class="text-sm text-zinc-400">Core subject areas within the primary theory track.</p>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-zinc-800">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-zinc-800 bg-zinc-900/60 text-xs uppercase text-zinc-400">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Module</th>
+              <th class="px-4 py-3">Focus</th>
+            </tr>
+          </thead>
+          <tbody id="topicsBody" class="divide-y divide-zinc-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Library -->
+    <section id="library" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Reading Shelf</h2>
+          <p class="text-sm text-zinc-400">Foundational texts and downloadable files.</p>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button onclick="filterBooks('all')" class="book-btn rounded-lg bg-zinc-800 px-3 py-1.5 font-medium text-white">All Texts</button>
+          <button onclick="filterBooks('pdf')" class="book-btn rounded-lg border border-zinc-800 px-3 py-1.5 text-zinc-400 hover:text-white">PDF Only</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-zinc-800">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-zinc-800 bg-zinc-900/60 text-xs uppercase text-zinc-400">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Title</th>
+              <th class="px-4 py-3">Author</th>
+              <th class="px-4 py-3">Format</th>
+            </tr>
+          </thead>
+          <tbody id="booksBody" class="divide-y divide-zinc-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Contribution Banner -->
+    <section class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:flex sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold">Contribute to the Archive</h3>
+        <p class="text-sm text-zinc-400">Submit pull requests on GitHub to add new notes, problem sets, or reference links.</p>
+      </div>
+      <a href="https://github.com" target="_blank" class="mt-4 inline-block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 sm:mt-0">Open Repository</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-500">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4">
+      <span>Maintained by mokhdum-maf on GitHub Pages</span>
+      <a href="#" class="hover:text-zinc-300">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Command Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/70 pt-24 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-xl border border-zinc-800 bg-zinc-900 p-4 shadow-2xl">
+      <div class="flex items-center border-b border-zinc-800 pb-3">
+        <input id="searchInput" type="text" placeholder="Type to search tracks, topics, or books..." class="w-full bg-transparent text-sm text-white outline-none" />
+        <button id="closeSearch" class="mono rounded bg-zinc-800 px-2 py-0.5 text-xs text-zinc-400">ESC</button>
+      </div>
+      <ul id="searchResults" class="mt-3 max-h-64 space-y-1 overflow-y-auto text-sm"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Replace these sample entries with your actual repository data
+    const tracks = [
+      { id: "01", name: "Core Theory", desc: "Mechanics, fields, and quantum systems", active: true },
+      { id: "02", name: "Lab Methods", desc: "Measurement, sensors, and data error", active: false },
+      { id: "03", name: "Sky Surveys", desc: "Telescopes and stellar observation", active: false },
+      { id: "04", name: "Simulations", desc: "Numerical solvers and modeling", active: false }
+    ];
+
+    const topics = [
+      { id: "T1", name: "Classical Dynamics", focus: "Lagrangian and Hamiltonian systems" },
+      { id: "T2", name: "Electrodynamics", focus: "Maxwell equations and wave propagation" },
+      { id: "T3", name: "Quantum Systems", focus: "Wavefunctions, operators, and spin" }
+    ];
+
+    const books = [
+      { id: "B1", title: "Foundations of Mechanics", author: "A. Author", pdf: true, url: "#" },
+      { id: "B2", title: "Introduction to Fields", author: "B. Writer", pdf: false, url: "#" },
+      { id: "B3", title: "Quantum Principles", author: "C. Scholar", pdf: true, url: "#" }
+    ];
+
+    function renderTracks(filter = "all") {
+      const list = filter === "active" ? tracks.filter(t => t.active) : tracks;
+      document.getElementById("tracksBody").innerHTML = list.map(t => `
+        <tr class="hover:bg-zinc-900/40">
+          <td class="mono px-4 py-3 text-zinc-500">${t.id}</td>
+          <td class="px-4 py-3 font-medium text-white">${t.name}</td>
+          <td class="px-4 py-3 text-zinc-400">${t.desc}</td>
+          <td class="px-4 py-3">
+            <span class="rounded-full px-2 py-0.5 text-xs ${t.active ? 'bg-emerald-500/10 text-emerald-400' : 'bg-zinc-800 text-zinc-400'}">
+              ${t.active ? 'Available' : 'Planned'}
+            </span>
+          </td>
+        </tr>
+      `).join("");
