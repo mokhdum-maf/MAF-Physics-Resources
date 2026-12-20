@@ -1,102 +1,70 @@
 import os, json, re
 
 IGNORE = {'.git', '.github', 'scripts', 'assets', 'css', 'js'}
+BASE_URL = "https://github.io"
 
 def parse_tables(md_text):
-    subfields = {}
-    items = []
+    meta_rows = {}
+    book_rows = []
     for line in md_text.splitlines():
         line = line.strip()
         if not line.startswith('|') or line.startswith('| ---'):
             continue
         cols = [c.strip() for c in line.strip('|').split('|')]
-        clean_cols = [re.sub(r'\*\*', '', c) for c in cols]
-        
-        if len(clean_cols) >= 4 and clean_cols[0].isdigit():
-            link_match = re.search(r'\[([^\]]+)\]\(([^)]+)\)', cols[3])
-            url = link_match.group(2) if link_match else clean_cols[3]
-            label = link_match.group(1) if link_match else "Open"
-            items.append({
-                "title": clean_cols[1],
-                "author": clean_cols[2],
-                "label": label,
-                "url": url,
-                "is_pdf": ".pdf" in url.lower() or "pdf" in label.lower()
+        clean = [re.sub(r'\*\*', '', c) for c in cols]
+        if len(clean) >= 4 and clean[0].isdigit():
+            m = re.search(r'\[([^\]]+)\]\(([^)]+)\)', cols[3])
+            url = m.group(2) if m else ""
+            book_rows.append({
+                "no": clean[0],
+                "title": clean[1],
+                "authors": clean[2],
+                "pdfUrl": url if (".pdf" in url.lower() or "archive.org" in url.lower()) else "",
+                "linkUrl": url
             })
-        elif len(clean_cols) == 3 and clean_cols[0].isdigit():
-            key = clean_cols[1].replace('&', 'and').lower()
-            subfields[key] = {"no": clean_cols[0], "name": clean_cols[1], "focus": clean_cols[2]}
-            
-    return subfields, items
+        elif len(clean) == 3 and clean[0].isdigit():
+            key = clean[1].replace('&', 'and').lower()
+            meta_rows[key] = {"no": clean[0], "name": clean[1], "focus": clean[2]}
+    return meta_rows, book_rows
 
 all_books = []
-all_courses = []
 
-def scan_folder(current_path):
-    combined_md = ""
-    table_meta = {}
-    
-    md_files = sorted([f for f in os.listdir(current_path) if f.endswith('.md') and os.path.isfile(os.path.join(current_path, f))])
+def scan_dir(path):
+    combined_md, meta_map = "", {}
+    md_files = sorted([f for f in os.listdir(path) if f.endswith('.md') and os.path.isfile(os.path.join(path, f))])
     if 'README.md' in md_files:
         md_files.remove('README.md')
         md_files.insert(0, 'README.md')
 
-    for md_file in md_files:
-        file_path = os.path.join(current_path, md_file)
-        with open(file_path, 'r', encoding='utf-8') as f:
-            text = f.read()
-        combined_md += f"\n\n{text}" if combined_md else text
-        meta, found_items = parse_tables(text)
-        table_meta.update(meta)
-        
-        cat_label = current_path.replace('./', '').replace('\\', ' / ')
-        for item in found_items:
-            item["category"] = cat_label
-            if 'course' in md_file.lower():
-                all_courses.append(item)
-            else:
-                all_books.append(item)
+    for mf in md_files:
+        with open(os.path.join(path, mf), 'r', encoding='utf-8') as f:
+            txt = f.read()
+        combined_md += f"\n\n{txt}" if combined_md else txt
+        m_rows, b_rows = parse_tables(txt)
+        meta_map.update(m_rows)
+        for b in b_rows:
+            b["no"] = f"{len(all_books)+1:02d}"
+            b["category"] = path.replace('./', '').replace('\\', ' / ')
+            all_books.append(b)
 
     children = []
-    subdirs = [d for d in sorted(os.listdir(current_path)) 
-               if os.path.isdir(os.path.join(current_path, d)) and d not in IGNORE and not d.startswith('.')]
-
-    for idx, folder_name in enumerate(subdirs, start=1):
-        child_path = os.path.join(current_path, folder_name)
-        child_data = scan_folder(child_path)
-        lookup_key = folder_name.replace('&', 'and').lower()
-        meta = table_meta.get(lookup_key, {})
-        
-        lines = [l.strip() for l in child_data["markdown"].splitlines() 
-                 if l.strip() and not l.startswith('#') and not l.startswith('|') and not l.startswith('←')]
-        fallback_focus = lines[0][:100] if lines else "Curated notes and resources"
-
+    subdirs = [d for d in sorted(os.listdir(path)) if os.path.isdir(os.path.join(path, d)) and d not in IGNORE and not d.startswith('.')]
+    for idx, folder in enumerate(subdirs, start=1):
+        c_path = os.path.join(path, folder)
+        c_data = scan_dir(c_path)
+        meta = meta_map.get(folder.replace('&', 'and').lower(), {})
+        rel_url = f"{BASE_URL}/{c_path.replace('./', '').replace(' ', '%20')}/"
         children.append({
             "no": meta.get("no", f"{idx:02d}"),
-            "name": meta.get("name", folder_name),
-            "focus": meta.get("focus", fallback_focus),
-            "path": child_path.replace('./', '').replace('\\', '/'),
-            "status": "Active" if (len(child_data["markdown"].strip()) > 60 or len(child_data["children"]) > 0) else "Ready",
-            "markdown": child_data["markdown"],
-            "children": child_data["children"]
+            "name": meta.get("name", folder),
+            "focus": meta.get("focus", "Curated notes, books, and resources"),
+            "url": rel_url,
+            "populated": len(c_data["markdown"].strip()) > 60 or len(c_data["children"]) > 0,
+            "markdown": c_data["markdown"],
+            "children": c_data["children"]
         })
-
     return {"markdown": combined_md, "children": children}
 
-root_data = scan_folder('.')
-
-output = {
-    "stats": {
-        "categories": len(root_data["children"]),
-        "subfields": sum(len(c["children"]) for c in root_data["children"]),
-        "books": len(all_books),
-        "courses": len(all_courses),
-        "pdfs": sum(1 for b in all_books if b["is_pdf"])
-    },
-    "categories": root_data["children"],
-    "books": all_books,
-    "courses": all_courses
-}
-
+root = scan_dir('.')
 with open('data.json', 'w', encoding='utf-8') as f:
-    json.dump(output, f, indent=2, ensure_ascii=False)
+    json.dump({"categories": root["children"], "books": all_books}, f, indent=2, ensure_ascii=False)
