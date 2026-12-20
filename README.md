@@ -1,13 +1,39 @@
-## Explore Physics Categories
+# Chirpy Starter
 
-| No. | Category | Description |
-| :- | :--- | :--- |
-| **01** | **[Theoretical Physics](./Theoretical%20Physics/)** | Mathematical models, mechanics, electromagnetism, relativity, and quantum theory |
-| **02** | **[Experimental Physics](./Experimental%20Physics/)** | Laboratory techniques, instrumentation, measurement, and physical testing |
-| **03** | **[Observational Physics](./Observational%20Physics/)** | Astronomy, telescopes, sky surveys, and observational data |
-| **04** | **[Data Driven Physics](./Data%20Driven%20Physics/)** | Machine learning, statistical analysis, and big data in physics |
-| **05** | **[Computational Physics](./Computational%20Physics/)** | Numerical simulations, algorithms, and scientific programming |
-| **06** | **[Applied Physics](./Applied%20Physics/)** | Engineering applications, materials science, electronics, and technology |
-| **07** | **[Olympiads and Competitions](./Olympiads%20and%20Competitions/)** | Physics Olympiad problems, past papers, and competition prep |
-| **08** | **[Research and Citizen Science](./Research%20and%20Citizen%20Science/)** | Research papers, open projects, and public science initiatives |
-| **09** | **[Outreach and Media](./Outreach%20and%20Media/)** | Educational videos, articles, podcasts, and science communication |
+[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
+[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+
+A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+
+## Why This Starter Exists
+
+When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+
+To unlock all features, the following files must be present in your Jekyll site:
+
+```shell
+.
+├── _config.yml
+├── _plugins
+├── _tabs
+└── index.html
+```
+
+This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+
+## Usage
+
+Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+
+## Contributing
+
+This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+
+## License
+
+This work is published under [MIT][mit] License.
+
+[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
+[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
+[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
+[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
