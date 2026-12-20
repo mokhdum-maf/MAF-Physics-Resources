@@ -1,9 +1,9 @@
 title: Your Scientific Resource Hub
 tagline: Research data, tables, and references
-url: "https://<your-username>.github.io"
+url: "https://mokhdum-maf.github.io/MAF-Physics-Resources/"
 baseurl: "" # Leave empty if your repo is <username>.github.io; if it's a project repo, set to "/<repo-name>"
 
 github:
-  username: <your-username>
+  username: "https://github.com/mokhdum-maf/"
 
-theme_mode: dark # Sets dark mode as the default look
+theme_mode: dark 
