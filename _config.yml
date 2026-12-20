@@ -1,4 +1,9 @@
-title: MAF Physics Resources
-description: Making Physics Resources more accessible for everyone !
-theme: jekyll-theme-time-machine
+title: Your Scientific Resource Hub
+tagline: Research data, tables, and references
+url: "https://<your-username>.github.io"
+baseurl: "" # Leave empty if your repo is <username>.github.io; if it's a project repo, set to "/<repo-name>"
 
+github:
+  username: <your-username>
+
+theme_mode: dark # Sets dark mode as the default look
