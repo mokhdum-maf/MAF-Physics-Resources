@@ -1,7 +1,7 @@
 import os, json, re
 
 IGNORE = {'.git', '.github', 'scripts', 'assets', 'css', 'js'}
-BASE_URL = "https://github.io"
+BASE_URL = "https://mokhdum-maf.github.io/MAF-Physics-Resources"
 
 def parse_tables(md_text):
     meta_rows = {}
