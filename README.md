@@ -8,19 +8,18 @@
 
 | Category | Description |
 | :--- | :--- |
-| **[Applied Physics](./Applied%20Physics/)** | Optics, condensed matter, electronics, materials science, and engineering physics. |
-| **[Computational Physics](./Computational%20Physics/)** | Numerical methods, simulations, modeling frameworks, and scientific programming. |
-| **[Data Driven Physics](./Data%20Driven%20Physics/)** | Machine learning in physics, statistical analysis, and open scientific datasets. |
-| **[Experimental Physics](./Experimental%20Physics/)** | Laboratory manuals, instrumentation, measurement techniques, and error analysis. |
-| **[Observational Physics](./Observational%20Physics/)** | Astronomy, astrophysics, cosmology, and telescope or survey data. |
-| **[Olympiads and Competitions](./Olympiads%20and%20Competitions/)** | Past papers, problem books, and preparation guides for physics competitions. |
-| **[Outreach and Media](./Outreach%20and%20Media/)** | Video lectures, YouTube channels, podcasts, and popular science books. |
-| **[Research and Citizen Science](./Research%20and%20Citizen%20Science/)** | Preprint servers, open-access journals, and public science projects. |
 | **[Theoretical Physics](./Theoretical%20Physics/)** | Classical mechanics, quantum mechanics, relativity, and mathematical physics. |
+| **[Experimental Physics](./Experimental%20Physics/)** | Laboratory manuals, instrumentation, measurement techniques, and error analysis. |
+| **[Applied Physics](./Applied%20Physics/)** | Optics, condensed matter, electronics, materials science, and engineering physics. |
+| **[Observational Physics](./Observational%20Physics/)** | Astronomy, astrophysics, cosmology, and telescope or survey data. |
+| **[Data Driven Physics](./Data%20Driven%20Physics/)** | Machine learning in physics, statistical analysis, and open scientific datasets. |
+| **[Computational Physics](./Computational%20Physics/)** | Numerical methods, simulations, modeling frameworks, and scientific programming. |
+| **[Olympiads and Competitions](./Olympiads%20and%20Competitions/)** | Past papers, problem books, and preparation guides for physics competitions. |
+| **[Research and Citizen Science](./Research%20and%20Citizen%20Science/)** | Preprint servers, open-access journals, and public science projects. |
+| **[Outreach and Media](./Outreach%20and%20Media/)** | Video lectures, YouTube channels, podcasts, and popular science books. |
 
 ## Contributing
 
 * **Add a resource:** Fork the repo, add your link to the right folder, and open a [Pull Request](https://github.com).
 * **Report an issue:** Flag broken links or suggest edits via [Issues](https://github.com).
 * **Guidelines:** Only submit free, open-access, or legally available educational materials.
-
