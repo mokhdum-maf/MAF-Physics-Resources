@@ -1,13 +1,3 @@
+theme: jekyll-theme-time-machine
 title: MAF Physics Resources
 description: Making Physics Resources available for everyone.
-remote_theme: just-the-docs/just-the-docs
-
-# Formal Dark Slate/Black & Blue Color Scheme
-color_scheme: dark
-
-# Clean Academic Navigation & Search
-search_enabled: true
-heading_anchors: true
-
-# Footer
-footer_content: "MAF Physics Resources &mdash; Open-Access Physics Directory"
