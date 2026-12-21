@@ -1,5 +1,5 @@
 ---
-title: Theoretical Physics
+title: Experimental Physics
 has_children: true
 nav_order: 3
 ---
