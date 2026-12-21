@@ -1,4 +1,8 @@
-
+---
+title: Theoretical Physics
+has_children: true
+nav_order: 3
+---
 
 ## Experimental Physics
 
