@@ -8,7 +8,7 @@
 
 | Category | Description |
 | :--- | :--- |
-| **[Theoretical Physics](./Theoretical%20Physics/README.html)** | Classical mechanics, quantum mechanics, relativity, and mathematical physics. |
+| **[Theoretical Physics](https://github.com/mokhdum-maf/MAF-Physics-Resources/tree/main/Theoretical%20Physics)** | Classical mechanics, quantum mechanics, relativity, and mathematical physics. |
 | **[Experimental Physics](./Experimental%20Physics/)** | Laboratory manuals, instrumentation, measurement techniques, and error analysis. |
 | **[Applied Physics](./Applied%20Physics/)** | Optics, condensed matter, electronics, materials science, and engineering physics. |
 | **[Observational Physics](./Observational%20Physics/)** | Astronomy, astrophysics, cosmology, and telescope or survey data. |
