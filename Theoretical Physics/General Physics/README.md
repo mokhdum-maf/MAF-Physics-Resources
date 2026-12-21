@@ -1,5 +1,3 @@
-[← Back to Theoretical Physics](../) | [Home](../../)
-
 ## General Physics
 
 | No. | Resource Type | Description |
