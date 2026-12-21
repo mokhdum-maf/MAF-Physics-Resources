@@ -1,5 +1,3 @@
-[← Back to Home](../)
-
 ## Theoretical Physics
 
 | No. | Subfield | Focus Area |
