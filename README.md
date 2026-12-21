@@ -2,7 +2,7 @@
 
 > Making Physics Resources available for everyone.
 
-🌐 **Website:** [mokhdum-maf.github.io/MAF-Physics-Resources](https://github.io)
+🌐 **Website:** [mokhdum-maf.github.io/MAF-Physics-Resources](https://mokhdum-maf.github.io/MAF-Physics-Resources/)
 
 ## Resource Directory
 
