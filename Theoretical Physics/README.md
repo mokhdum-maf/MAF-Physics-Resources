@@ -1,3 +1,9 @@
+---
+title: Theoretical Physics
+has_children: true
+nav_order: 2
+---
+
 ## Theoretical Physics
 
 | No. | Subfield | Focus Area |
