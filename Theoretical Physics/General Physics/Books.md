@@ -1,5 +1,3 @@
-[← Back to General Physics](./) | [Theoretical Physics](../) | [Home](../../)
-
 ## General Physics — Recommended Books
 
 | No. | Book Title | Author(s) | Link / PDF |
