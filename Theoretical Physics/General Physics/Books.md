@@ -1,3 +1,10 @@
+---
+title: Books
+grand_parent: Theoretical Physics
+parent: General Physics
+has_children: false
+nav_order: 1
+---
 ## General Physics — Recommended Books
 
 | No. | Book Title | Author(s) | Link / PDF |
