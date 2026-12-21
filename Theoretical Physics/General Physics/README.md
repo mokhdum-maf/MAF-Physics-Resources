@@ -1,3 +1,10 @@
+---
+title: General Physics
+parent: Theoretical Physics
+has_children: true
+nav_order: 1
+---
+
 ## General Physics
 
 | No. | Resource Type | Description |
